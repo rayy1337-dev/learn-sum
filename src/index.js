@@ -1,4 +1,4 @@
-import { Elysia } from 'elysia';
+import { Elysia, t } from 'elysia';
 import { db } from './db/index.js';
 import { users } from './db/schema.js';
 
@@ -32,6 +32,11 @@ const app = new Elysia()
       set.status = 500;
       return { error: error.message };
     }
+  }, {
+    body: t.Object({
+      name: t.String(),
+      email: t.String()
+    })
   })
   .listen(process.env.PORT || 3000);
 
